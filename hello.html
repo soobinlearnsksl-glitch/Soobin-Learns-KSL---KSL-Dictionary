@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignSpeak – Learn American Sign Language</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --linen: #F4F1EC;
+      --navy: #16134A;
+      --navy-mid: #24206A;
+      --terra: #E07040;
+      --blue: #3A82D8;
+      --green: #3DAE7A;
+      --rose: #C4527A;
+      --violet: #7A68DC;
+      --white: #FFFFFF;
+      --shadow-sm: 0 2px 12px rgba(22, 19, 74, 0.08);
+      --shadow-md: 0 8px 32px rgba(22, 19, 74, 0.12);
+      --shadow-lg: 0 20px 56px rgba(22, 19, 74, 0.18);
+      --r-card: 22px;
+      --r-btn: 12px;
+      --font-disp: 'Playfair Display', Georgia, serif;
+      --font-ui: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: var(--linen);
+      font-family: var(--font-ui);
+      color: var(--navy);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ──────────────────────────────────────────── */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 72px 48px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hdr-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hdr-orb-1 {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      right: -80px;
+      background: var(--terra);
+      opacity: 0.12;
+    }
+
+    .hdr-orb-2 {
+      width: 280px;
+      height: 280px;
+      bottom: -90px;
+      left: -60px;
+      background: var(--blue);
+      opacity: 0.10;
+    }
+
+    .hdr-orb-3 {
+      width: 160px;
+      height: 160px;
+      top: 20px;
+      left: 40%;
+      background: var(--violet);
+      opacity: 0.08;
+    }
+
+    .hdr-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hdr-kicker {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 18px;
+    }
+
+    .hdr-title {
+      font-family: var(--font-disp);
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .hdr-title em {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .hdr-sub {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 480px;
+      margin: 20px auto 36px;
+      line-height: 1.75;
+    }
+
+    .hdr-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      padding: 10px 24px;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .hdr-pill .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(61, 174, 122, 0.3);
+    }
+
+    /* ─── FILTER BAR ──────────────────────────────────────── */
+    .filter-wrap {
+      background: var(--white);
+      border-bottom: 1.5px solid rgba(22, 19, 74, 0.07);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      padding: 16px 40px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .flt {
+      flex-shrink: 0;
+      padding: 8px 20px;
+      border-radius: 100px;
+      border: 2px solid rgba(22, 19, 74, 0.15);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      background: transparent;
+      color: var(--navy);
+    }
+
+    .flt:hover {
+      border-color: var(--navy);
+      background: rgba(22, 19, 74, 0.04);
+    }
+
+    .flt.on {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .flt.on[data-f="g"] {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .flt.on[data-f="p"] {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .flt.on[data-f="e"] {
+      background: var(--rose);
+      border-color: var(--rose);
+    }
+
+    .flt.on[data-f="d"] {
+      background: var(--terra);
+      border-color: var(--terra);
+    }
+
+    .flt.on[data-f="n"] {
+      background: var(--violet);
+      border-color: var(--violet);
+    }
+
+    /* ─── MAIN / GRID ─────────────────────────────────────── */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    .grid-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-heading {
+      font-family: var(--font-disp);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .grid-count {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(22, 19, 74, 0.45);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 1100px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      main {
+        padding: 32px 24px 64px;
+      }
+
+      .filter-bar {
+        padding: 14px 20px;
+      }
+
+      header {
+        padding: 56px 28px 52px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ─── CARD ────────────────────────────────────────────── */
+    .card {
+      background: var(--white);
+      border-radius: var(--r-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: riseIn 0.45s ease both;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card.hide {
+      display: none;
+    }
+
+    /* coloured top stripe */
+    .card-stripe {
+      height: 6px;
+      flex-shrink: 0;
+    }
+
+    .cat-g .card-stripe {
+      background: var(--blue);
+    }
+
+    .cat-p .card-stripe {
+      background: var(--green);
+    }
+
+    .cat-e .card-stripe {
+      background: var(--rose);
+    }
+
+    .cat-d .card-stripe {
+      background: var(--terra);
+    }
+
+    .cat-n .card-stripe {
+      background: var(--violet);
+    }
+
+    .card-body {
+      padding: 26px 24px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-g .card-cat {
+      color: var(--blue);
+    }
+
+    .cat-p .card-cat {
+      color: var(--green);
+    }
+
+    .cat-e .card-cat {
+      color: var(--rose);
+    }
+
+    .cat-d .card-cat {
+      color: var(--terra);
+    }
+
+    .cat-n .card-cat {
+      color: var(--violet);
+    }
+
+    .card-cat-icon {
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .card-word {
+      font-family: var(--font-disp);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.05;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    /* YouTube watch button */
+    .watch {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 16px;
+      border-radius: var(--r-btn);
+      background: #FF0000;
+      color: #fff;
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+      user-select: none;
+    }
+
+    .watch:hover {
+      background: #CC0000;
+      transform: scale(1.02);
+    }
+
+    .watch:active {
+      transform: scale(0.98);
+    }
+
+    .watch svg {
+      flex-shrink: 0;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    footer strong {
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+    }
+
+    footer a {
+      color: var(--terra);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────────────── */
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ─── EMPTY STATE ─────────────────────────────────────── */
+    .empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 60px 20px;
+      color: rgba(22, 19, 74, 0.4);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════ -->
+  <header>
+    <div class="hdr-orb hdr-orb-1"></div>
+    <div class="hdr-orb hdr-orb-2"></div>
+    <div class="hdr-orb hdr-orb-3"></div>
+    <div class="hdr-inner">
+      <p class="hdr-kicker">American Sign Language</p>
+      <h1 class="hdr-title">Sign<em>Speak</em></h1>
+      <p class="hdr-sub">
+        Browse everyday words below. Click <strong style="color:#fff;">Watch on YouTube</strong> beside any word to see
+        its ASL sign demonstrated by a certified instructor.
+      </p>
+      <div class="hdr-pill">
+        <span class="dot"></span>
+        🤟 &nbsp;20 Essential ASL Signs — Video Linked
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ FILTER BAR ════════════════════════════════════════ -->
+  <div class="filter-wrap">
+    <div class="filter-bar" role="group" aria-label="Filter words by category">
+      <button class="flt on" data-f="all" aria-pressed="true">All (20)</button>
+      <button class="flt" data-f="g" aria-pressed="false">👋 Greetings</button>
+      <button class="flt" data-f="p" aria-pressed="false">🤝 People</button>
+      <button class="flt" data-f="e" aria-pressed="false">❤️ Feelings</button>
+      <button class="flt" data-f="d" aria-pressed="false">🏠 Daily Life</button>
+      <button class="flt" data-f="n" aria-pressed="false">💧 Basic Needs</button>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN ══════════════════════════════════════════════ -->
+  <main>
+    <div class="grid-meta">
+      <h2 class="grid-heading" id="gridLabel">All Signs</h2>
+      <span class="grid-count" id="gridCount">Showing 20 words</span>
+    </div>
+    <div class="grid" id="grid" aria-label="ASL word cards" role="list"></div>
+  </main>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════ -->
+  <footer>
+    <p>
+      Videos from <strong>Learn How to Sign</strong> on YouTube — led by certified ASL educators.<br>
+      All links open YouTube at the exact moment the sign is demonstrated.<br>
+      <a href="https://www.youtube.com/@learnhowtosign" target="_blank" rel="noopener">youtube.com/@learnhowtosign</a>
+    </p>
+  </footer>
+
+  <script>
+    /* ── Data ─────────────────────────────────────────────── */
+    const BASE = 'https://www.youtube.com/watch?v=G11oxlOsooo&t=';
+
+    const words = [
+      // Greetings & Etiquette (cat = g)
+      { word: 'Hello', cat: 'g', catLabel: 'Greetings', icon: '👋', url: BASE + '130' },
+      { word: 'Please', cat: 'g', catLabel: 'Greetings', icon: '👋', url: BASE + '99' },
+      { word: 'Thank You', cat: 'g', catLabel: 'Greetings', icon: '👋', url: BASE + '108' },
+      { word: 'Sorry', cat: 'g', catLabel: 'Greetings', icon: '👋', url: BASE + '115' },
+      { word: 'Yes', cat: 'g', catLabel: 'Greetings', icon: '👋', url: BASE + '85' },
+      { word: 'No', cat: 'g', catLabel: 'Greetings', icon: '👋', url: BASE + '92' },
+      // People (cat = p)
+      { word: 'Friend', cat: 'p', catLabel: 'People', icon: '🤝', url: BASE + '68' },
+      { word: 'Family', cat: 'p', catLabel: 'People', icon: '🤝', url: BASE + '76' },
+      // Feelings (cat = e)
+      { word: 'Love', cat: 'e', catLabel: 'Feelings', icon: '❤️', url: 'https://www.youtube.com/watch?v=VmCmuK6tWR4' },
+      { word: 'Happy', cat: 'e', catLabel: 'Feelings', icon: '❤️', url: BASE + '336' },
+      { word: 'Sad', cat: 'e', catLabel: 'Feelings', icon: '❤️', url: BASE + '344' },
+      { word: 'Good', cat: 'e', catLabel: 'Feelings', icon: '❤️', url: BASE + '320' },
+      // Daily Life (cat = d)
+      { word: 'Home', cat: 'd', catLabel: 'Daily Life', icon: '🏠', url: BASE + '246' },
+      { word: 'School', cat: 'd', catLabel: 'Daily Life', icon: '🏠', url: BASE + '239' },
+      { word: 'Work', cat: 'd', catLabel: 'Daily Life', icon: '🏠', url: BASE + '286' },
+      { word: 'Eat', cat: 'd', catLabel: 'Daily Life', icon: '🏠', url: BASE + '160' },
+      { word: 'Drink', cat: 'd', catLabel: 'Daily Life', icon: '🏠', url: BASE + '166' },
+      { word: 'Food', cat: 'd', catLabel: 'Daily Life', icon: '🏠', url: BASE + '270' },
+      // Basic Needs (cat = n)
+      { word: 'Water', cat: 'n', catLabel: 'Basic Needs', icon: '💧', url: BASE + '263' },
+      { word: 'Help', cat: 'n', catLabel: 'Basic Needs', icon: '💧', url: BASE + '182' },
+    ];
+
+    const catNames = {
+      all: 'All Signs', g: 'Greetings', p: 'People', e: 'Feelings', d: 'Daily Life', n: 'Basic Needs'
+    };
+
+    /* ── Render ───────────────────────────────────────────── */
+    function render(filter) {
+      const grid = document.getElementById('grid');
+      const label = document.getElementById('gridLabel');
+      const count = document.getElementById('gridCount');
+
+      const list = filter === 'all' ? words : words.filter(w => w.cat === filter);
+
+      grid.innerHTML = '';
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="empty">No words in this category.</div>';
+      } else {
+        list.forEach((w, i) => {
+          const card = document.createElement('article');
+          card.className = `card cat-${w.cat}`;
+          card.style.animationDelay = `${i * 0.055}s`;
+          card.setAttribute('role', 'listitem');
+
+          card.innerHTML = `
+          <div class="card-stripe" aria-hidden="true"></div>
+          <div class="card-body">
+            <div class="card-cat">
+              <span class="card-cat-icon" aria-hidden="true">${w.icon}</span>
+              ${w.catLabel}
+            </div>
+            <h3 class="card-word">${w.word}</h3>
+            <a class="watch"
+               href="${w.url}"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Watch how to sign ${w.word} in ASL on YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.8 8s-.2-1.4-.8-2a3 3 0 0 0-2.1-.9C16.1 5 12 5 12 5s-4.1 0-6.9.1a3 3 0 0 0-2.1.9C2.4 6.6 2.2 8 2.2 8S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2a3.2 3.2 0 0 0 2.1.9C6.7 19 12 19 12 19s4.1 0 6.9-.2a3.2 3.2 0 0 0 2.1-.8c.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM10 14.5v-5l5 2.5-5 2.5z"/>
+              </svg>
+              Watch on YouTube
+            </a>
+          </div>
+        `;
+          grid.appendChild(card);
+        });
+      }
+
+      label.textContent = catNames[filter] || 'All Signs';
+      count.textContent = `Showing ${list.length} word${list.length !== 1 ? 's' : ''}`;
+    }
+
+    /* ── Filter buttons ───────────────────────────────────── */
+    document.querySelectorAll('.flt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.flt').forEach(b => {
+          b.classList.remove('on');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('on');
+        btn.setAttribute('aria-pressed', 'true');
+        render(btn.dataset.f);
+      });
+    });
+
+    /* ── Init ─────────────────────────────────────────────── */
+    render('all');
+  </script>
+
+</body>
+
+</html>
